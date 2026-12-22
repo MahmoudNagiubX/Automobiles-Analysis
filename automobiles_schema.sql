@@ -1,6 +1,6 @@
 create DATABASE automobiles;
 
-CREATE TABLE  (
+CREATE TABLE AutoData (
 	symboling INT,
 	make VARCHAR(50),
 	fueltype VARCHAR(50),
