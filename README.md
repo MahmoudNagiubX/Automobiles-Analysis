@@ -1,95 +1,58 @@
-# 🚗 Automobiles Data Analysis Project
-<img src="Screenshots/automobiles(1).jpg" width="800"></td>
-## 📌 Overview
-This project explores an **automobiles dataset** using **SQL**.  
-The dataset contains detailed information about 205 cars, including specifications, technical features, and prices.  
+<div align="center">
 
-The project covers:
-- **Database schema design**  
-- **Data cleaning & preprocessing**  
-- **SQL queries for analysis**  
-- **Insights into automobile features vs. price**  
+<img src="docs/images/banner.webp" alt="Automobiles Analysis: what makes a car expensive? Fourteen questions in SQL" width="100%" />
 
----
+**Fourteen questions about 205 cars, answered with SQL Server queries.**
 
-## 📂 Repository Structure
-├── automobiles_data.csv
+<img src="https://img.shields.io/badge/SQL%20Server-B3261E?style=for-the-badge" alt="SQL Server" />
+<img src="https://img.shields.io/badge/T--SQL-B3261E?style=for-the-badge" alt="T-SQL" />
 
-├── automobiles_schema.sql
+[Findings](#findings) · [Slides](#slides) · [Run it](#run-it) · [Files](#files)
 
-├── automobiles_cleaning_analysis.sql
+</div>
 
-├── automobiles_presentation.sql
+## Findings
 
-└── README.md
+- **Bigger, stronger engines cost more.** Price rises with engine size (correlation 0.87) and horsepower (0.81).
+- **Open and sporty bodies cost most.** Hardtops average 22,208 and convertibles 21,890. Hatchbacks average 10,376.
+- **Rear-wheel drive costs about twice as much** as front-wheel drive: 19,910 against 9,239.
+- **Diesel cars cost more to buy but go further.** They average 15,838 and 30 mpg in the city, against 12,999 and 25 mpg for petrol.
 
----
+Some groups are small. There are only 8 hardtops, 6 convertibles and 20 diesel cars, so treat those averages with care.
 
-## 🛠️ Technologies Used
-- **SQL (MySQL / SQL Server / PostgreSQL compatible)**  
-- **CSV dataset handling**  
-- **Data analysis queries**  
+## Slides
 
----
+| Brands and horsepower | Drive wheels and engine size |
+|---|---|
+| <img src="docs/images/brands-and-horsepower.webp" alt="Slide with the top five brands by price and price by horsepower range" /> | <img src="docs/images/drive-and-engine.webp" alt="Slide with price by drive wheel and fuel efficiency by engine size" /> |
 
-## 📊 Dataset Information
-- **Records:** 205 automobiles  
-- **Features:** 25 attributes including technical, categorical, and numerical values  
+[See the full presentation (PDF)](automobiles_presentation.pdf)
 
-### Key Columns:
-- `make` → Car manufacturer (e.g., Toyota, BMW, Audi)  
-- `fueltype` → Gas / Diesel  
-- `carbody` → sedan, hatchback, convertible, etc.  
-- `drivewheel` → FWD, RWD, 4WD  
-- `enginesize` → Size of the engine in cc  
-- `horsepower` → Power of the car engine  
-- `citympg`, `highwaympg` → Fuel efficiency  
-- `price` → Market price of the automobile  
+## Run it
 
----
+The queries use SQL Server syntax, such as `TOP` and `GO`, so they need small changes for MySQL or PostgreSQL.
 
-## 🔍 Example Analyses
-- Top 10 most expensive cars
-- Average price by car body type
-- Average horsepower by manufacturer
-- Cars with the best fuel efficiency
-- Correlation between enginesize, horsepower, and price
+1. Run `automobiles_schema.sql` to create the `automobiles` database and its table. Make sure the table is created inside that database.
+2. Import `automobiles_data.csv` into the `AutoData` table.
+3. Run `automobiles_cleaning_analysis.sql`. It fixes misspelled brand names first, such as "toyouta", then answers each question.
 
----
+## Files
 
-## 📈 Insights
-- Luxury brands (BMW, Porsche, Jaguar) dominate high-price ranges.
-- Diesel cars tend to have better fuel efficiency.
-- Engine size and horsepower strongly correlate with price.
-<table>
-  <tr>
-    <td><img src="Screenshots/automobiles(6).jpg" width="380"></td>
-    <td><img src="Screenshots/automobiles(7).jpg" width="380"></td>
-  </tr>
-  <tr>
-    <td><img src="Screenshots/automobiles(8).jpg" width="380"></td>
-    <td><img src="Screenshots/automobiles(9).jpg" width="380"></td>
-  </tr>
-</table>
+| File | What it is |
+|---|---|
+| [`automobiles_schema.sql`](automobiles_schema.sql) | Creates the database and table |
+| [`automobiles_cleaning_analysis.sql`](automobiles_cleaning_analysis.sql) | Cleaning steps and all 14 queries |
+| [`automobiles_data.csv`](automobiles_data.csv) | 205 cars, 25 columns |
+| [`automobiles_presentation.pdf`](automobiles_presentation.pdf) | The results as slides |
 
-<table>
-  <tr>
-    <td><img src="Screenshots/automobiles(10).jpg" width="380"></td>
-    <td><img src="Screenshots/automobiles(11).jpg" width="380"></td>
-  </tr>
-  <tr>
-    <td><img src="Screenshots/automobiles(12).jpg" width="380"></td>
-    <td><img src="Screenshots/automobiles(13).jpg" width="380"></td>
-  </tr>
-</table>
+## Related
 
----
+The same data as an interactive page: [Automobiles Dashboard](https://github.com/MahmoudNagiubX/Automobiles-Dashboard).
 
-## 🤝 Contributing
-Contributions, issues, and feature requests are welcome!
-Feel free to fork the repo and submit pull requests.
+## Data
 
----
+[Kaggle automobile dataset](https://www.kaggle.com/datasets/mrushan3/automobile-dataset)
 
-## 📎 References
-- [Kaggle Automobiles Dataset](https://www.kaggle.com/datasets/mrushan3/automobile-dataset)
+## Author
+
+Built by **Mahmoud Nagiub**, Software Engineering student at the Egyptian Chinese University. More projects on [my GitHub profile](https://github.com/MahmoudNagiubX).
