@@ -18,6 +18,13 @@
 
 What makes a car expensive? This project answers fourteen questions about 205 cars with SQL Server queries, from cleaning misspelled brand names to comparing engines, bodies and fuel.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/animated/price-dark.svg" />
+    <img src="docs/animated/price-light.svg" alt="205 cars plotted by engine size and price, with a rising trend line and a correlation of 0.87." width="100%" />
+  </picture>
+</p>
+
 The same data is available as an interactive page in [Automobiles Dashboard](https://github.com/MahmoudNagiubX/Automobiles-Dashboard).
 
 ## Findings
@@ -66,12 +73,18 @@ The queries use SQL Server syntax, such as `TOP` and `GO`, so they need small ch
 
 ## Project structure
 
+<details>
+<summary><b>See the files</b></summary>
+<br />
+
 | File | What it is |
 | :--- | :--- |
 | [`automobiles_schema.sql`](automobiles_schema.sql) | Creates the database and table |
 | [`automobiles_cleaning_analysis.sql`](automobiles_cleaning_analysis.sql) | Cleaning steps and all 14 queries |
 | [`automobiles_data.csv`](automobiles_data.csv) | 205 cars, 25 columns |
 | [`automobiles_presentation.pdf`](automobiles_presentation.pdf) | The results as slides |
+
+</details>
 
 ## Data
 
